@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AuraSupport | AI Powered Smart Customer Support</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        .glass-card:hover {
+            border-color: rgba(210, 187, 255, 0.6);
+            box-shadow: 0 0 30px rgba(124, 58, 237, 0.3), inset 0 0 15px rgba(210, 187, 255, 0.1);
+            transform: translateY(-5px) rotateX(2deg) rotateY(2deg);
+        }
+        .glow-primary {
+            box-shadow: 0 0 15px rgba(124, 58, 237, 0.4);
+        }
+        .neon-pulse {
+            animation: neon-pulse 2s infinite alternate;
+        }
+        @keyframes neon-pulse {
+            from { box-shadow: 0 0 5px rgba(124, 58, 237, 0.4), 0 0 10px rgba(124, 58, 237, 0.2); }
+            to { box-shadow: 0 0 20px rgba(124, 58, 237, 0.8), 0 0 30px rgba(124, 58, 237, 0.4); }
+        }
+        .breathing-glow {
+            animation: breathing-glow 3s infinite ease-in-out;
+        }
+        @keyframes breathing-glow {
+            0%, 100% { border-color: rgba(210, 187, 255, 0.3); box-shadow: 0 0 10px rgba(124, 58, 237, 0.1); }
+            50% { border-color: rgba(210, 187, 255, 0.8); box-shadow: 0 0 25px rgba(124, 58, 237, 0.4); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(2deg); }
+        }
+        .animate-float {
+            animation: float 8s ease-in-out infinite;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .hero-entrance-text {
+            animation: hero-slide-up 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            opacity: 0;
+        }
+        @keyframes hero-slide-up {
+            from { opacity: 0; transform: translateY(40px); filter: blur(10px); }
+            to { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+        .hero-entrance-img {
+            animation: hero-fade-in 1.5s ease-out 0.5s forwards;
+            opacity: 0;
+        }
+        @keyframes hero-fade-in {
+            from { opacity: 0; scale: 0.95; }
+            to { opacity: 1; scale: 1; }
+        }
+        .pulse-button {
+            animation: pulse-ring 2s infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(124, 58, 237, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(124, 58, 237, 0); }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-container": "#7c3aed",
+                      "on-surface-variant": "#ccc3d8",
+                      "background": "#0f131f",
+                      "inverse-on-surface": "#2c303d",
+                      "inverse-surface": "#dfe2f3",
+                      "surface-dim": "#0f131f",
+                      "tertiary-container": "#af09c7",
+                      "on-primary-container": "#ede0ff",
+                      "tertiary-fixed": "#ffd6fd",
+                      "surface-container-highest": "#313442",
+                      "on-primary-fixed-variant": "#5a00c6",
+                      "primary-fixed-dim": "#d2bbff",
+                      "outline": "#958da1",
+                      "on-background": "#dfe2f3",
+                      "on-tertiary-fixed": "#36003e",
+                      "on-primary": "#3f008e",
+                      "secondary-fixed": "#acedff",
+                      "surface-bright": "#353946",
+                      "outline-variant": "#4a4455",
+                      "inverse-primary": "#732ee4",
+                      "on-tertiary": "#580065",
+                      "tertiary": "#fbabff",
+                      "on-secondary-container": "#00424e",
+                      "surface-variant": "#313442",
+                      "on-primary-fixed": "#25005a",
+                      "on-error-container": "#ffdad6",
+                      "surface-container-high": "#262a37",
+                      "on-secondary-fixed-variant": "#004e5c",
+                      "on-surface": "#dfe2f3",
+                      "tertiary-fixed-dim": "#fbabff",
+                      "on-secondary": "#003640",
+                      "secondary": "#4cd7f6",
+                      "on-tertiary-container": "#ffdbfc",
+                      "on-secondary-fixed": "#001f26",
+                      "surface-container": "#1b1f2c",
+                      "surface": "#0f131f",
+                      "surface-container-lowest": "#0a0e1a",
+                      "secondary-fixed-dim": "#4cd7f6",
+                      "error-container": "#93000a",
+                      "error": "#ffb4ab",
+                      "on-tertiary-fixed-variant": "#7c008e",
+                      "primary": "#d2bbff",
+                      "surface-container-low": "#171b28",
+                      "surface-tint": "#d2bbff",
+                      "primary-fixed": "#eaddff",
+                      "on-error": "#690005"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-sm": "8px",
+                      "stack-md": "16px",
+                      "container-padding-desktop": "40px",
+                      "container-padding-mobile": "20px",
+                      "unit": "8px",
+                      "section-gap": "80px",
+                      "gutter": "24px",
+                      "stack-lg": "32px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Lexend"],
+                      "body-md": ["Inter"],
+                      "headline-xl-mobile": ["Lexend"],
+                      "headline-lg": ["Lexend"],
+                      "headline-lg-mobile": ["Lexend"],
+                      "headline-xl": ["Lexend"],
+                      "label-md": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-sm": ["Lexend"]
+              },
+              "fontSize": {
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-xl-mobile": ["36px", {"lineHeight": "44px", "fontWeight": "700"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                      "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-container selection:text-white">
+<canvas id="particle-canvas"></canvas>
+<!-- Header / TopNavBar -->
+<header class="docked full-width top-0 sticky z-50 bg-surface/30 backdrop-blur-xl border-b border-white/10 shadow-xl shadow-primary-container/10">
+<div class="flex justify-between items-center w-full px-container-padding-desktop max-w-7xl mx-auto h-20">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">AuraSupport</span>
+</div>
+<nav class="hidden md:flex items-center gap-stack-lg">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-label-md text-label-md hover:text-primary transition-colors duration-300" href="#home">Home</a>
+<a class="text-on-surface-variant font-medium font-label-md text-label-md hover:text-primary transition-colors duration-300" href="#features">Features</a>
+<a class="text-on-surface-variant font-medium font-label-md text-label-md hover:text-primary transition-colors duration-300" href="#dashboard">Dashboard</a>
+<a class="text-on-surface-variant font-medium font-label-md text-label-md hover:text-primary transition-colors duration-300" href="#pricing">Pricing</a>
+<a class="text-on-surface-variant font-medium font-label-md text-label-md hover:text-primary transition-colors duration-300" href="#contact">Contact</a>
+</nav>
+<div class="flex items-center gap-stack-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">dark_mode</button>
+<button class="bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-label-md text-label-md font-bold neon-pulse active:scale-95 transition-all">Get Started</button>
+</div>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative overflow-hidden min-h-[921px] flex items-center px-container-padding-desktop max-w-7xl mx-auto pt-20" id="home">
+<!-- Animated Background Glows -->
+<div class="absolute top-1/4 -left-20 w-96 h-96 bg-primary-container/20 rounded-full blur-[120px] animate-pulse"></div>
+<div class="absolute bottom-1/4 -right-20 w-96 h-96 bg-secondary-container/20 rounded-full blur-[120px] animate-pulse delay-700"></div>
+<div class="grid md:grid-cols-2 gap-12 items-center relative z-10">
+<div class="space-y-stack-lg hero-entrance-text">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/30 bg-primary/10 text-primary-fixed-dim">
+<span class="material-symbols-outlined text-sm">rocket_launch</span>
+<span class="font-label-md text-label-md uppercase tracking-widest">Next-Gen Support Platform</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl md:leading-[1.1] text-on-surface">
+                        AI Powered <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Smart Customer</span> Support
+                    </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                        Revolutionize your customer experience with our 24/7 intelligent assistance. Automate complex queries, provide instant resolutions, and scale your support without growing your team.
+                    </p>
+<div class="flex flex-wrap gap-stack-md pt-stack-md">
+<button class="bg-primary-container text-white px-8 py-4 rounded-full font-label-md text-label-md font-bold neon-pulse hover:scale-105 active:scale-95 transition-all flex items-center gap-2">
+                            Get Started Free <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="border border-secondary text-secondary px-8 py-4 rounded-full font-label-md text-label-md font-bold hover:bg-secondary/10 active:scale-95 transition-all">
+                            Live Demo
+                        </button>
+</div>
+</div>
+<div class="relative group hero-entrance-img">
+<div class="absolute -inset-4 bg-gradient-to-tr from-primary-container to-secondary-container opacity-20 blur-3xl group-hover:opacity-30 transition-opacity"></div>
+<img alt="AI Interface" class="w-full h-auto rounded-3xl animate-float drop-shadow-[0_0_50px_rgba(124,58,237,0.3)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdm582-9R2jIXsZyJX5K0B3-seMTqs5dDJqbY0_Ez-S84VrWKjhyDJEQDJEbxkWUVYtIVs1pKe_OoSd8GYI827_FioWoMXKiTMyYZhDTxhbrHAUGepx4c1VAdYuQFhy4pBN9oLdsZ4htO5kPc06ztN4H2iqH1Hkq_LJRXEhpDTmbpZAb_JI63D32o0wtMLtR6gBaBwaEOz3HEE_zYW5wi_Epm-ljSM2eHbRJTrTJ76rgpJNJAfDT3QbE8Q6IQyVPhaJDmuJ3pfhu4"/>
+</div>
+</div>
+</section>
+<!-- Features Grid -->
+<section class="py-section-gap px-container-padding-desktop max-w-7xl mx-auto reveal" id="features">
+<div class="text-center mb-16 space-y-4">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Advanced Intelligence Capabilities</h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto">Our platform integrates the latest LLMs and custom automation engines to deliver a seamless support experience.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Feature 1 -->
+<div class="glass-card p-stack-lg rounded-2xl group">
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-6 border border-primary/20 group-hover:bg-primary group-hover:text-white transition-all">
+<span class="material-symbols-outlined">forum</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-3">AI Chatbot Support</h3>
+<p class="text-on-surface-variant font-body-sm text-body-sm">Highly conversational agents that understand intent and sentiment to resolve queries instantly.</p>
+</div>
+<!-- Feature 2 -->
+<div class="glass-card p-stack-lg rounded-2xl group">
+<div class="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center mb-6 border border-secondary/20 group-hover:bg-secondary group-hover:text-white transition-all">
+<span class="material-symbols-outlined">confirmation_number</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-3">Smart Ticket System</h3>
+<p class="text-on-surface-variant font-body-sm text-body-sm">Automated routing and categorization of complex issues to the right human specialists.</p>
+</div>
+<!-- Feature 3 -->
+<div class="glass-card p-stack-lg rounded-2xl group">
+<div class="w-12 h-12 rounded-xl bg-tertiary/10 flex items-center justify-center mb-6 border border-tertiary/20 group-hover:bg-tertiary group-hover:text-white transition-all">
+<span class="material-symbols-outlined">analytics</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-3">Real-Time Analytics</h3>
+<p class="text-on-surface-variant font-body-sm text-body-sm">Monitor agent performance, customer satisfaction, and AI accuracy through a live dashboard.</p>
+</div>
+<!-- Feature 4 -->
+<div class="glass-card p-stack-lg rounded-2xl group">
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-6 border border-primary/20 group-hover:bg-primary group-hover:text-white transition-all">
+<span class="material-symbols-outlined">settings_voice</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-3">Voice Assistant</h3>
+<p class="text-on-surface-variant font-body-sm text-body-sm">Natural sounding IVR and voice interaction for phone-based customer support channels.</p>
+</div>
+<!-- Feature 5 -->
+<div class="glass-card p-stack-lg rounded-2xl group">
+<div class="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center mb-6 border border-secondary/20 group-hover:bg-secondary group-hover:text-white transition-all">
+<span class="material-symbols-outlined">translate</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-3">Multi-language Support</h3>
+<p class="text-on-surface-variant font-body-sm text-body-sm">Communicate in 100+ languages with near-perfect accuracy and localized nuance.</p>
+</div>
+<!-- Feature 6 -->
+<div class="glass-card p-stack-lg rounded-2xl group">
+<div class="w-12 h-12 rounded-xl bg-tertiary/10 flex items-center justify-center mb-6 border border-tertiary/20 group-hover:bg-tertiary group-hover:text-white transition-all">
+<span class="material-symbols-outlined">auto_fix_high</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-3">Automated Replies</h3>
+<p class="text-on-surface-variant font-body-sm text-body-sm">Suggest replies to agents or auto-reply to common questions based on your KB.</p>
+</div>
+</div>
+</section>
+<!-- How It Works -->
+<section class="py-section-gap bg-surface-container-low reveal">
+<div class="px-container-padding-desktop max-w-7xl mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg mb-4">How AuraSupport Operates</h2>
+</div>
+<div class="grid md:grid-cols-3 gap-12 relative">
+<!-- Connector line (desktop) -->
+<div class="hidden md:block absolute top-24 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-primary/30 to-transparent z-0"></div>
+<!-- Step 1 -->
+<div class="relative z-10 flex flex-col items-center text-center group">
+<div class="w-20 h-20 rounded-full glass-card flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined text-4xl text-primary">chat_bubble</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm mb-2">1. Customer Asks</h4>
+<p class="text-on-surface-variant font-body-sm">Customers ask questions via chat, email, or voice in their native language.</p>
+</div>
+<!-- Step 2 -->
+<div class="relative z-10 flex flex-col items-center text-center group">
+<div class="w-20 h-20 rounded-full glass-card flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined text-4xl text-secondary">psychology</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm mb-2">2. AI Analyzes</h4>
+<p class="text-on-surface-variant font-body-sm">Aura AI scans your knowledge base and historical data to find the optimal solution.</p>
+</div>
+<!-- Step 3 -->
+<div class="relative z-10 flex flex-col items-center text-center group">
+<div class="w-20 h-20 rounded-full glass-card flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined text-4xl text-tertiary">send</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm mb-2">3. Smart Response</h4>
+<p class="text-on-surface-variant font-body-sm">AI responds instantly or drafts a reply for human review to ensure total quality.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Dashboard Preview (Bento/Asymmetric) -->
+<section class="py-section-gap px-container-padding-desktop max-w-7xl mx-auto reveal" id="dashboard">
+<div class="grid lg:grid-cols-5 gap-stack-lg items-center">
+<div class="lg:col-span-2 space-y-stack-md">
+<h2 class="font-headline-lg text-headline-lg">Command Center for AI Operations</h2>
+<p class="text-on-surface-variant">Manage your entire support ecosystem from a single, high-fidelity interface. Monitor live AI performance and jump in when human empathy is needed.</p>
+<ul class="space-y-4 pt-4">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Live agent/AI collaboration panels</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Predictive CSAT scoring per conversation</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>One-click training with new data</span>
+</li>
+</ul>
+</div>
+<div class="lg:col-span-3 glass-card rounded-3xl overflow-hidden shadow-2xl relative border-primary/20">
+<div class="p-6 bg-surface-container-high flex items-center gap-4 border-b border-outline-variant/20">
+<div class="flex gap-2">
+<div class="w-3 h-3 rounded-full bg-red-500/50"></div>
+<div class="w-3 h-3 rounded-full bg-yellow-500/50"></div>
+<div class="w-3 h-3 rounded-full bg-green-500/50"></div>
+</div>
+<div class="h-6 w-px bg-outline-variant/20"></div>
+<div class="text-sm font-label-md text-on-surface-variant">AuraSupport Admin v4.2</div>
+</div>
+<img alt="Dashboard Interface" class="w-full" data-alt="A futuristic web dashboard interface with sleek glass containers, dark navy background, and vibrant cyan and purple data visualizations. Live chat bubbles with typing indicators are visible on the left, while real-time line charts showing response speed and satisfaction ratings glow in the center. The design is high-contrast, professional, and dense with information but remains readable and elegant." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDczlGXfg6JwG8OXWfl8_YLg67P8n_ryri2kG0NMiCZRMR6wYiWxaHmiXqGcPOnf5bniJjIaMNu29Es1q7xVYlq84I6sTngEa8DsGmpdYbuV-iqIZkdoqV-XQib4IHJy0nUBMVs5S8IiJglEdMNjrjBSabx_xR0W_n5PFhaP_1H8H5pgBHx0uXO8DYiXVTCTBGYDzige3wsZd9q_HJ_KyDxrHWA6dekkeag_wcuA4OQQmV1Gr3E6yk89Sek8mt7_rhNFTQFbj7i9ls"/>
+</div>
+</div>
+</section>
+<!-- Statistics -->
+<section class="py-stack-lg bg-primary-container/10 border-y border-primary/10 reveal">
+<div class="px-container-padding-desktop max-w-7xl mx-auto flex flex-wrap justify-around gap-12 text-center">
+<div>
+<div class="font-headline-xl text-primary">10K+</div>
+<div class="font-label-md text-on-surface-variant uppercase tracking-wider">Enterprise Customers</div>
+</div>
+<div>
+<div class="font-headline-xl text-secondary">99%</div>
+<div class="font-label-md text-on-surface-variant uppercase tracking-wider">User Satisfaction</div>
+</div>
+<div>
+<div class="font-headline-xl text-tertiary">24/7</div>
+<div class="font-label-md text-on-surface-variant uppercase tracking-wider">Global Support</div>
+</div>
+<div>
+<div class="font-headline-xl text-primary-fixed-dim">1M+</div>
+<div class="font-label-md text-on-surface-variant uppercase tracking-wider">Daily Messages</div>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-section-gap px-container-padding-desktop max-w-7xl mx-auto overflow-hidden reveal">
+<h2 class="font-headline-lg text-headline-lg text-center mb-16">Trusted by the Future-Makers</h2>
+<div class="flex flex-col md:flex-row gap-gutter">
+<!-- Testimonial 1 -->
+<div class="glass-card p-stack-lg rounded-2xl flex-1 border-white/5">
+<div class="flex gap-1 text-secondary mb-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md italic text-on-surface mb-6">"AuraSupport transformed our support queue from a nightmare into an automated dream. We reduced response times from 4 hours to 4 seconds."</p>
+<div class="flex items-center gap-4">
+<img alt="Sarah J." class="w-12 h-12 rounded-full border-2 border-primary/20" data-alt="A professional headshot of a female tech executive with a confident smile, wearing a sleek black blazer. The lighting is soft and warm, against a minimalist modern office background with high-end glass and plant accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxTmRQmPV8TvILrB0TEZKSRpsryBW0SKuJuY-5Lo74yCGDoD56zaOMXDavBGEBioqIP_pQh4zLEwcG-ZbHv4hgBRvpB2aX9RuSCNeAuvgYatR3pBHFm3meht3x8TUmUnFQOLD5Rba_nhn8VtENepwP_1FM0uqxd5FXlY0Fvkq7W779-jWYhijVyt-beXtmbYq-OQDqRgezTmx0_4fsXrxfMhzeIn16b6ggODkHAM7ATbAXwmnfKnEj5RGujmR8PzaDwl00oHXA7Ek"/>
+<div>
+<div class="font-label-md font-bold">Sarah Jenkins</div>
+<div class="text-xs text-on-surface-variant uppercase tracking-widest">CTO, CloudScale</div>
+</div>
+</div>
+</div>
+<!-- Testimonial 2 -->
+<div class="glass-card p-stack-lg rounded-2xl flex-1 border-white/5">
+<div class="flex gap-1 text-secondary mb-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md italic text-on-surface mb-6">"The multi-language support is unparalleled. Our international customers finally feel like they're being heard in their native tongue."</p>
+<div class="flex items-center gap-4">
+<img alt="Marcus K." class="w-12 h-12 rounded-full border-2 border-primary/20" data-alt="A professional headshot of a male digital strategist with short hair and a modern grey sweater. The style is bright and clean with a soft bokeh background representing a high-tech coworking environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGm8hrXPXQ0IJCoxRtYP0rUuzwXRsl-N4YO_IjQeJVz9Rfur6nIUV-bp5Ong5u0NqRrVookDV1Iq5j7aofrQYkmFcqSzAl60nfiCKcvedOQ-4zz7rUL07hPIiFg1PLFjRZp0ekXjzivn8AUa6khspyk9SohyFVTx4nATCCsXF9Ah0yrSTWlb6oBKQZGBitFbHdVMlLxbcTP3bAEfgDNzpaz2acFoQab0WpE8zspJWYW6tQZpEt_q9M6u_fbF5_9zFAqBy6k7M0EoQ"/>
+<div>
+<div class="font-label-md font-bold">Marcus Kovic</div>
+<div class="text-xs text-on-surface-variant uppercase tracking-widest">Head of Support, Globex</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Pricing -->
+<section class="py-section-gap bg-surface-container-low px-container-padding-desktop reveal" id="pricing">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg mb-4">Scalable Pricing for Every Team</h2>
+<p class="text-on-surface-variant">Start free and scale as your support needs grow.</p>
+</div>
+<div class="grid md:grid-cols-3 gap-gutter items-end">
+<!-- Basic -->
+<div class="glass-card p-stack-lg rounded-2xl border-white/5 space-y-6">
+<div class="font-label-md text-on-surface-variant uppercase tracking-widest">Basic</div>
+<div class="flex items-baseline gap-1">
+<span class="text-4xl font-headline-xl text-on-surface">$49</span>
+<span class="text-on-surface-variant">/mo</span>
+</div>
+<ul class="space-y-3 font-body-sm">
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">check</span> 5,000 Messages/mo</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">check</span> 2 AI Agents</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">check</span> Standard Analytics</li>
+<li class="flex items-center gap-2 text-on-surface-variant/50"><span class="material-symbols-outlined text-sm">close</span> Voice Support</li>
+</ul>
+<button class="w-full py-3 rounded-lg border border-primary/30 text-primary font-bold hover:bg-primary/10 active:scale-95 transition-all">Choose Basic</button>
+</div>
+<!-- Pro -->
+<div class="glass-card p-stack-lg rounded-2xl border-primary bg-primary/5 scale-105 relative space-y-6 z-10 breathing-glow">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-on-primary text-[10px] font-bold px-4 py-1 rounded-full uppercase tracking-tighter shadow-lg">Most Popular</div>
+<div class="font-label-md text-primary uppercase tracking-widest">Pro</div>
+<div class="flex items-baseline gap-1">
+<span class="text-5xl font-headline-xl text-on-surface">$199</span>
+<span class="text-on-surface-variant">/mo</span>
+</div>
+<ul class="space-y-3 font-body-sm">
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">check</span> Unlimited Messages</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">check</span> 10 AI Agents</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">check</span> Advanced Sentiment Analysis</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">check</span> Multi-language Pro</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">check</span> API Access</li>
+</ul>
+<button class="w-full py-3 rounded-lg bg-primary text-on-primary font-bold neon-pulse hover:scale-[1.02] active:scale-95 transition-all">Choose Pro</button>
+</div>
+<!-- Enterprise -->
+<div class="glass-card p-stack-lg rounded-2xl border-white/5 space-y-6">
+<div class="font-label-md text-on-surface-variant uppercase tracking-widest">Enterprise</div>
+<div class="flex items-baseline gap-1">
+<span class="text-4xl font-headline-xl text-on-surface">Custom</span>
+</div>
+<ul class="space-y-3 font-body-sm">
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">check</span> Dedicated Training Cluster</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">check</span> Unlimited Agents</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">check</span> Voice &amp; Video AI</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">check</span> SLA Guarantees</li>
+</ul>
+<button class="w-full py-3 rounded-lg border border-primary/30 text-primary font-bold hover:bg-primary/10 active:scale-95 transition-all">Contact Sales</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-section-gap px-container-padding-desktop max-w-7xl mx-auto reveal" id="contact">
+<div class="grid md:grid-cols-2 gap-16">
+<div>
+<h2 class="font-headline-lg text-headline-lg mb-6">Ready to upgrade your support?</h2>
+<p class="text-on-surface-variant mb-12">Join thousands of companies using AuraSupport to deliver world-class customer experiences. Our team is ready to help you architect the perfect AI solution.</p>
+<div class="space-y-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full glass-card flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">mail</span>
+</div>
+<div>
+<div class="font-label-md text-on-surface-variant">Email Us</div>
+<div class="font-body-md">hello@aurasupport.ai</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full glass-card flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">headset_mic</span>
+</div>
+<div>
+<div class="font-label-md text-on-surface-variant">Talk to Experts</div>
+<div class="font-body-md">+1 (888) AURA-SUPPORT</div>
+</div>
+</div>
+</div>
+</div>
+<form class="glass-card p-stack-lg rounded-2xl space-y-6">
+<div class="space-y-2">
+<label class="font-label-md text-on-surface-variant uppercase tracking-widest">Full Name</label>
+<input class="w-full bg-black/40 border-outline-variant/20 rounded-lg py-3 px-4 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all text-on-surface" placeholder="John Doe" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-on-surface-variant uppercase tracking-widest">Business Email</label>
+<input class="w-full bg-black/40 border-outline-variant/20 rounded-lg py-3 px-4 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all text-on-surface" placeholder="john@company.com" type="email"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-on-surface-variant uppercase tracking-widest">Message</label>
+<textarea class="w-full bg-black/40 border-outline-variant/20 rounded-lg py-3 px-4 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all text-on-surface" placeholder="Tell us about your support needs..." rows="4"></textarea>
+</div>
+<button class="w-full bg-primary-container text-on-primary-container py-4 rounded-xl font-bold neon-pulse active:scale-95 transition-all">Send Inquiry</button>
+</form>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest full-width border-t border-outline-variant/20 reveal">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-container-padding-desktop py-stack-lg max-w-7xl mx-auto gap-stack-lg">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-headline-sm text-headline-sm font-bold text-primary">AuraSupport</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-center md:text-left">
+                © 2024 AuraSupport AI. Empowering the future of support.
+            </p>
+<div class="flex gap-stack-md">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Terms of Service</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Security</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Status</a>
+</div>
+</div>
+</footer>
+<!-- Floating Chatbot Button -->
+<button class="fixed bottom-8 right-8 w-16 h-16 rounded-full bg-primary-container text-white flex items-center justify-center shadow-2xl pulse-button hover:scale-110 active:scale-90 transition-all z-[100] group">
+<span class="material-symbols-outlined text-3xl group-hover:rotate-12 transition-transform">smart_toy</span>
+<div class="absolute -top-2 -right-1 w-5 h-5 bg-green-500 rounded-full border-2 border-background animate-pulse"></div>
+</button>
+<script>
+    // Particle Background Effect
+    const canvas = document.getElementById('particle-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function initParticles() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        particles = [];
+        for (let i = 0; i < 60; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                size: Math.random() * 2 + 1,
+                speedX: Math.random() * 0.5 - 0.25,
+                speedY: Math.random() * 0.5 - 0.25,
+                opacity: Math.random() * 0.5
+            });
+        }
+    }
+
+    function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+            p.x += p.speedX;
+            p.y += p.speedY;
+
+            if (p.x < 0) p.x = canvas.width;
+            if (p.x > canvas.width) p.x = 0;
+            if (p.y < 0) p.y = canvas.height;
+            if (p.y > canvas.height) p.y = 0;
+
+            ctx.fillStyle = `rgba(124, 58, 237, ${p.opacity})`;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+        });
+        requestAnimationFrame(animateParticles);
+    }
+
+    window.addEventListener('resize', initParticles);
+    initParticles();
+    animateParticles();
+
+    // Smooth reveal animations for sections
+    const reveals = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    reveals.forEach(r => revealObserver.observe(r));
+
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    });
+
+    // Sticky header logic
+    let lastScrollTop = 0;
+    const header = document.querySelector('header');
+    window.addEventListener('scroll', () => {
+        let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        if (scrollTop > 50) {
+            header.classList.add('bg-surface-container-lowest/80');
+        } else {
+            header.classList.remove('bg-surface-container-lowest/80');
+        }
+        lastScrollTop = scrollTop;
+    });
+
+    // 3D Card Tilt Effect (Subtle)
+    document.querySelectorAll('.glass-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = (y - centerY) / 20;
+            const rotateY = (centerX - x) / 20;
+            
+            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        });
+    });
+</script>
+</body></html>

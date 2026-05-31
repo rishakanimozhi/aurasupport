@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Best Practices -->
+  <title>AuraSupport | AI-Powered Smart Customer Support</title>
+  <meta name="description" content="Revolutionize your customer experience with AuraSupport. Automate complex queries, provide 24/7 intelligent assistance, and scale your operations with advanced LLMs.">
+  
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- Background Particle Canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Custom Alert Toast Popup -->
+  <div id="alert-popup" class="alert-popup" role="alert">
+    <span class="material-symbols-outlined">check_circle</span>
+    <span id="alert-message">Action completed successfully!</span>
+  </div>
+
+  <!-- Header / Navigation Bar -->
+  <header class="header-bar" id="header">
+    <div class="container header-container">
+      <a href="#home" class="logo" id="logo-link">
+        <span class="material-symbols-outlined material-symbols-filled">auto_awesome</span>
+        AuraSupport
+      </a>
+      
+      <nav>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#features" class="nav-link">Features</a></li>
+          <li><a href="#dashboard" class="nav-link">Dashboard</a></li>
+          <li><a href="#pricing" class="nav-link">Pricing</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+      
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark and light theme">
+          <span class="material-symbols-outlined" id="theme-icon">dark_mode</span>
+        </button>
+        <a href="#contact" class="btn btn-primary" id="get-started-nav">Get Started</a>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero py-section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <div class="badge">
+            <span class="material-symbols-outlined text-sm">rocket_launch</span>
+            Next-Gen Support Platform
+          </div>
+          <h1 class="hero-title">
+            AI Powered <span class="text-gradient">Smart Customer</span> Support
+          </h1>
+          <p class="hero-description">
+            Revolutionize your customer experience with our 24/7 intelligent assistance. Automate complex queries, provide instant resolutions, and scale your support operations seamlessly.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary" id="hero-cta-primary">
+              Get Started Free 
+              <span class="material-symbols-outlined">arrow_forward</span>
+            </a>
+            <button class="btn btn-secondary" id="hero-cta-secondary">
+              Live Demo
+            </button>
+          </div>
+        </div>
+        
+        <div class="hero-image-container">
+          <div class="hero-image-wrapper">
+            <div class="hero-glow-back"></div>
+            <!-- Local chatbot illustration downloaded from Stitch -->
+            <img src="./design/assets/chatbot.png" alt="Aura Futuristic AI Chatbot head" class="hero-img">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-section" id="features">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">Advanced Intelligence Capabilities</h2>
+          <p class="section-subtitle">Our platform integrates state-of-the-art language models and workflows to deliver premium customer interactions.</p>
+        </div>
+        
+        <div class="features-grid">
+          <!-- Feature 1 -->
+          <div class="glass-card feature-card reveal">
+            <div class="feature-icon-wrapper">
+              <span class="material-symbols-outlined">forum</span>
+            </div>
+            <h3 class="feature-title">AI Chatbot Support</h3>
+            <p class="feature-desc">Highly conversational agents that understand customer intent and sentiment to resolve queries instantly.</p>
+          </div>
+          <!-- Feature 2 -->
+          <div class="glass-card feature-card reveal">
+            <div class="feature-icon-wrapper">
+              <span class="material-symbols-outlined">confirmation_number</span>
+            </div>
+            <h3 class="feature-title">Smart Ticket System</h3>
+            <p class="feature-desc">Automated routing and intelligent categorization of complex issues directly to the right human specialists.</p>
+          </div>
+          <!-- Feature 3 -->
+          <div class="glass-card feature-card reveal">
+            <div class="feature-icon-wrapper">
+              <span class="material-symbols-outlined">analytics</span>
+            </div>
+            <h3 class="feature-title">Real-Time Analytics</h3>
+            <p class="feature-desc">Monitor agent performance, user satisfaction metrics, and AI resolution rates through a live cockpit view.</p>
+          </div>
+          <!-- Feature 4 -->
+          <div class="glass-card feature-card reveal">
+            <div class="feature-icon-wrapper">
+              <span class="material-symbols-outlined">settings_voice</span>
+            </div>
+            <h3 class="feature-title">Voice Assistant</h3>
+            <p class="feature-desc">Natural-sounding conversational voice channels for automated, hands-free phone-based support services.</p>
+          </div>
+          <!-- Feature 5 -->
+          <div class="glass-card feature-card reveal">
+            <div class="feature-icon-wrapper">
+              <span class="material-symbols-outlined">translate</span>
+            </div>
+            <h3 class="feature-title">Multi-language Support</h3>
+            <p class="feature-desc">Communicate with global clients in 100+ languages with near-perfect localization, context, and grammar.</p>
+          </div>
+          <!-- Feature 6 -->
+          <div class="glass-card feature-card reveal">
+            <div class="feature-icon-wrapper">
+              <span class="material-symbols-outlined">auto_fix_high</span>
+            </div>
+            <h3 class="feature-title">Automated Replies</h3>
+            <p class="feature-desc">Intelligently suggest contextual drafts to human agents, enabling one-click replies to complex queries.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Timeline Section -->
+    <section class="py-section timeline-section" id="timeline-sec">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">How AuraSupport Operates</h2>
+          <p class="section-subtitle">Three simple steps to coordinate smart interactions and ensure user success.</p>
+        </div>
+        
+        <div class="timeline-grid reveal">
+          <div class="timeline-connector"></div>
+          
+          <!-- Step 1 -->
+          <div class="timeline-item">
+            <div class="timeline-icon-box">
+              <span class="material-symbols-outlined text-3xl">chat_bubble</span>
+            </div>
+            <h4 class="timeline-title">1. Customer Asks</h4>
+            <p class="timeline-desc">Customers raise queries via chat, email, social media, or phone in their native language.</p>
+          </div>
+          
+          <!-- Step 2 -->
+          <div class="timeline-item">
+            <div class="timeline-icon-box">
+              <span class="material-symbols-outlined text-3xl">psychology</span>
+            </div>
+            <h4 class="timeline-title">2. AI Analyzes</h4>
+            <p class="timeline-desc">Aura AI parses intent, retrieves knowledge base data, and determines the optimal solution.</p>
+          </div>
+          
+          <!-- Step 3 -->
+          <div class="timeline-item">
+            <div class="timeline-icon-box">
+              <span class="material-symbols-outlined text-3xl">send</span>
+            </div>
+            <h4 class="timeline-title">3. Smart Response</h4>
+            <p class="timeline-desc">The bot resolves the request instantly or hands over a structured draft to human staff.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard Bento Preview -->
+    <section class="py-section" id="dashboard">
+      <div class="container dashboard-section-grid">
+        <div class="dashboard-text reveal">
+          <h2 class="section-title">Command Center for AI Operations</h2>
+          <p class="section-subtitle mb-md">Manage your entire support ecosystem from a single, high-fidelity interface. Monitor live AI accuracy and seamlessly intervene when human empathy is required.</p>
+          <ul class="dashboard-desc-list">
+            <li>
+              <span class="material-symbols-outlined material-symbols-filled">check_circle</span>
+              <span>Live agent/AI collaboration split-view panels</span>
+            </li>
+            <li>
+              <span class="material-symbols-outlined material-symbols-filled">check_circle</span>
+              <span>Predictive customer satisfaction scoring per conversation</span>
+            </li>
+            <li>
+              <span class="material-symbols-outlined material-symbols-filled">check_circle</span>
+              <span>One-click model training and document updates</span>
+            </li>
+          </ul>
+        </div>
+        
+        <div class="dashboard-window reveal">
+          <div class="dashboard-header">
+            <div class="window-dots">
+              <div class="window-dot dot-red"></div>
+              <div class="window-dot dot-yellow"></div>
+              <div class="window-dot dot-green"></div>
+            </div>
+            <div class="window-title">AuraSupport Admin v4.2</div>
+          </div>
+          <div class="dashboard-img-wrapper">
+            <!-- Local dashboard image downloaded from Stitch -->
+            <img src="./design/assets/dashboard.png" alt="AuraSupport Web Admin Dashboard mockup" class="dashboard-img" id="dashboard-screenshot">
+          </div>
+          
+          <!-- Interactive mini cards (WOW interaction) -->
+          <div class="dashboard-metrics-overlay" id="dashboard-tabs">
+            <div class="metric-mini-card active" data-view="chat">
+              <div class="metric-title">Live Interactions</div>
+              <div class="metric-value" id="val-chats">324</div>
+            </div>
+            <div class="metric-mini-card" data-view="speed">
+              <div class="metric-title">Avg Response Speed</div>
+              <div class="metric-value" id="val-speed">0.4s</div>
+            </div>
+            <div class="metric-mini-card" data-view="accuracy">
+              <div class="metric-title">AI Accuracy Rate</div>
+              <div class="metric-value" id="val-accuracy">94.8%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Statistics Panel -->
+    <section class="stats-banner" id="stats">
+      <div class="container stats-grid">
+        <div class="stat-item">
+          <div class="stat-number" data-target="10000">10K+</div>
+          <div class="stat-label">Enterprise Customers</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-target="99">99%</div>
+          <div class="stat-label">User Satisfaction</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-target="24">24/7</div>
+          <div class="stat-label">Global Support</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-target="1000000">1M+</div>
+          <div class="stat-label">Daily Messages</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-section" id="testimonials">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">Trusted by Future-Makers</h2>
+          <p class="section-subtitle">See how forward-thinking engineering and operations teams utilize AuraSupport.</p>
+        </div>
+        
+        <div class="testimonials-row">
+          <!-- Testimonial 1 -->
+          <div class="glass-card testimonial-card reveal">
+            <div class="stars-rating">
+              <span class="material-symbols-outlined material-symbols-filled">star</span>
+              <span class="material-symbols-outlined material-symbols-filled">star</span>
+              <span class="material-symbols-outlined material-symbols-filled">star</span>
+              <span class="material-symbols-outlined material-symbols-filled">star</span>
+              <span class="material-symbols-outlined material-symbols-filled">star</span>
+            </div>
+            <p class="testimonial-text">"AuraSupport transformed our support queue from a manual bottleneck into an automated dream. We reduced average response times from 4 hours to 4 seconds."</p>
+            <div class="testimonial-user">
+              <img src="./design/assets/testimonial-sarah.png" alt="Sarah Jenkins Headshot" class="user-avatar">
+              <div>
+                <div class="user-name">Sarah Jenkins</div>
+                <div class="user-role">CTO, CloudScale</div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Testimonial 2 -->
+          <div class="glass-card testimonial-card reveal">
+            <div class="stars-rating">
+              <span class="material-symbols-outlined material-symbols-filled">star</span>
+              <span class="material-symbols-outlined material-symbols-filled">star</span>
+              <span class="material-symbols-outlined material-symbols-filled">star</span>
+              <span class="material-symbols-outlined material-symbols-filled">star</span>
+              <span class="material-symbols-outlined material-symbols-filled">star</span>
+            </div>
+            <p class="testimonial-text">"The multi-language accuracy is unparalleled. Our international customers finally feel like they're being heard in their native tongue with zero translation lag."</p>
+            <div class="testimonial-user">
+              <img src="./design/assets/testimonial-marcus.png" alt="Marcus Kovic Headshot" class="user-avatar">
+              <div>
+                <div class="user-name">Marcus Kovic</div>
+                <div class="user-role">Head of Support, Globex</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="py-section timeline-section" id="pricing">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">Scalable Pricing for Every Team</h2>
+          <p class="section-subtitle">Start free and upgrade seamlessly as your traffic requirements grow.</p>
+        </div>
+        
+        <div class="pricing-grid">
+          <!-- Basic Plan -->
+          <div class="glass-card pricing-card reveal">
+            <div class="plan-name">Basic</div>
+            <div class="plan-price-wrapper">
+              <span class="plan-price">$49</span>
+              <span class="plan-period">/mo</span>
+            </div>
+            <ul class="plan-features">
+              <li class="included"><span class="material-symbols-outlined">check</span> 5,000 Messages/mo</li>
+              <li class="included"><span class="material-symbols-outlined">check</span> 2 Custom AI Agents</li>
+              <li class="included"><span class="material-symbols-outlined">check</span> Standard Analytics Dashboard</li>
+              <li class="excluded"><span class="material-symbols-outlined">close</span> Dedicated Voice Support</li>
+              <li class="excluded"><span class="material-symbols-outlined">close</span> API Access</li>
+            </ul>
+            <button class="btn btn-secondary pricing-btn" data-plan="Basic">Choose Basic</button>
+          </div>
+          
+          <!-- Pro Plan (Popular) -->
+          <div class="glass-card pricing-card popular reveal">
+            <div class="popular-badge">Most Popular</div>
+            <div class="plan-name">Pro</div>
+            <div class="plan-price-wrapper">
+              <span class="plan-price">$199</span>
+              <span class="plan-period">/mo</span>
+            </div>
+            <ul class="plan-features">
+              <li class="included"><span class="material-symbols-outlined">check</span> Unlimited Messages</li>
+              <li class="included"><span class="material-symbols-outlined">check</span> 10 Custom AI Agents</li>
+              <li class="included"><span class="material-symbols-outlined">check</span> Advanced Sentiment Analysis</li>
+              <li class="included"><span class="material-symbols-outlined">check</span> Multi-language Localization</li>
+              <li class="included"><span class="material-symbols-outlined">check</span> Full API Access</li>
+            </ul>
+            <button class="btn btn-primary pricing-btn" data-plan="Pro">Choose Pro</button>
+          </div>
+          
+          <!-- Enterprise Plan -->
+          <div class="glass-card pricing-card reveal">
+            <div class="plan-name">Enterprise</div>
+            <div class="plan-price-wrapper">
+              <span class="plan-price">Custom</span>
+            </div>
+            <ul class="plan-features">
+              <li class="included"><span class="material-symbols-outlined">check</span> Dedicated Training Cluster</li>
+              <li class="included"><span class="material-symbols-outlined">check</span> Unlimited Agents & Workspaces</li>
+              <li class="included"><span class="material-symbols-outlined">check</span> Voice &amp; Video Conversational AI</li>
+              <li class="included"><span class="material-symbols-outlined">check</span> 99.9% SLA Guarantees</li>
+              <li class="included"><span class="material-symbols-outlined">check</span> 24/7 Dedicated Account Manager</li>
+            </ul>
+            <button class="btn btn-secondary pricing-btn" data-plan="Enterprise">Contact Sales</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-text reveal">
+          <h2 class="section-title">Ready to upgrade your support?</h2>
+          <p class="section-subtitle mb-lg">Join thousands of companies using AuraSupport to deliver world-class customer experiences. Our system architects are ready to help you coordinate the perfect AI workflow.</p>
+          
+          <div class="contact-info">
+            <div class="contact-item">
+              <div class="contact-icon-box">
+                <span class="material-symbols-outlined">mail</span>
+              </div>
+              <div>
+                <div class="contact-item-title">Email Us</div>
+                <div class="contact-item-value">hello@aurasupport.ai</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon-box">
+                <span class="material-symbols-outlined">headset_mic</span>
+              </div>
+              <div>
+                <div class="contact-item-title">Talk to Experts</div>
+                <div class="contact-item-value">+1 (888) AURA-SUPPORT</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <form class="glass-card contact-form reveal" id="contact-form-el">
+          <div class="form-group">
+            <label class="form-label" for="contact-name">Full Name</label>
+            <input type="text" id="contact-name" class="form-input" placeholder="John Doe" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contact-email">Business Email</label>
+            <input type="email" id="contact-email" class="form-input" placeholder="john@company.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contact-msg">Message</label>
+            <textarea id="contact-msg" class="form-textarea" placeholder="Tell us about your support needs..." rows="4" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" id="form-submit-btn">Send Inquiry</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <a href="#home" class="logo" id="footer-logo">
+        <span class="material-symbols-outlined">auto_awesome</span>
+        AuraSupport
+      </a>
+      <p class="footer-copy">&copy; 2026 AuraSupport AI. Empowering the future of automated client success.</p>
+      <div class="footer-links">
+        <a href="#" class="footer-link">Privacy Policy</a>
+        <a href="#" class="footer-link">Terms of Service</a>
+        <a href="#" class="footer-link">Security</a>
+        <a href="#" class="footer-link">Status</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Chatbot Widget toggler -->
+  <button class="chatbot-toggle-btn" id="chatbot-toggle" aria-label="Open AI support chatbot">
+    <span class="material-symbols-outlined text-3xl" id="toggle-icon">smart_toy</span>
+    <span class="chatbot-status-dot"></span>
+  </button>
+
+  <!-- Floating Chatbot Window (Drawer) -->
+  <div class="glass-card chatbot-widget" id="chatbot-widget">
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <div class="chat-avatar">
+          <span class="material-symbols-outlined">smart_toy</span>
+        </div>
+        <div>
+          <div class="chat-title">Aura Assistant</div>
+          <div class="chat-status">Online • Ready to assist</div>
+        </div>
+      </div>
+      <button class="chat-close-btn" id="chat-close" aria-label="Minimize chat">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    
+    <!-- Message list panel -->
+    <div class="chat-messages" id="chat-messages-container">
+      <div class="chat-bubble bot">
+        Hello! I'm Aura. How can I help you learn about our AI Customer Support platform today?
+      </div>
+    </div>
+    
+    <!-- Input Form area -->
+    <form class="chat-input-area" id="chat-input-form">
+      <input type="text" id="chat-input-text" class="chat-input" placeholder="Type a message..." autocomplete="off" required>
+      <button type="submit" class="chat-send-btn" aria-label="Send message">
+        <span class="material-symbols-outlined">send</span>
+      </button>
+    </form>
+  </div>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+  <!-- Script logic file -->
+  <script src="index.js"></script>
+</body>
+</html>
